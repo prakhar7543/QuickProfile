@@ -1,0 +1,15 @@
+.paginationContainer{
+    margin-top: 10px;
+    
+}
+
+.pageBtn{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.pageBtn button{
+    background-color: lightgray;
+}
