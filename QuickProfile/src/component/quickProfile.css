@@ -8,6 +8,7 @@
   border-radius: 10px;
   align-items: flex-start;
   cursor: pointer;
+  border: 1px solid #80808036;
 }
 
 .individual p{

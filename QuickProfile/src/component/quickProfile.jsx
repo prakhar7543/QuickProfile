@@ -5,17 +5,20 @@ import {useNavigate} from 'react-router-dom';
 
 export default function QuickProfile() {
   let [userData, setUserData] = useState([]);
-  let [filterData, setFilterData] = useState("all");
+  
   let [currentPage, setCurrentPage] = useState(1);
   let [inputValue, setInputValue] = useState("");
 
   let navigate = useNavigate();
 
+   let filteredUser = userData.filter((user) => 
+    user.name.toLowerCase().includes(inputValue.toLowerCase()))
+
   let usersPerPage = 3;
 
   let totalPages = Math.ceil(userData.length / usersPerPage);
   let startIndex = (currentPage - 1) * usersPerPage;
-  let visibleUsersPerPage = userData.slice(
+  let visibleUsersPerPage = filteredUser.slice(
     startIndex,
     startIndex + usersPerPage
   );
@@ -46,7 +49,10 @@ export default function QuickProfile() {
     setInputValue(val);
   };
 
-  let handleSearch = () => {};
+  let handleSearch = () => {
+    
+  }
+  
 
   return (
     <div className="container" style={{ width: "100%", height: "100vh" }}>
